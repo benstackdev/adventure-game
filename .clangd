@@ -1,0 +1,2 @@
+CompileFlags:
+  Add: [-Wall, -Werror, -Iinclude, -I/opt/homebrew/Cellar/raylib/6.2/include, -L/opt/homebrew/Cellar/raylib/6.2/lib, -lraylib]
