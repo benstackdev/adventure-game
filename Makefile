@@ -1,6 +1,9 @@
 # Compiler and options
 CC := gcc
-CFLAGS := -Wall -Wextra -Iinclude -I/opt/homebrew/Cellar/raylib/6.2/include -L/opt/homebrew/Cellar/raylib/6.2/lib -lraylib
+CFLAGS := -Wall -Wextra -Iinclude -Iraylib/src
+
+LDFLAGS := -lraylib -L. -framework CoreVideo -framework IOKit \
+-framework Cocoa -framework GLUT -framework OpenGL -framework QuartzCore
 
 # Directories
 BLD_DIR := ./build
@@ -9,11 +12,11 @@ SRC_DIR := ./src
 # Source and build files
 SRC := $(wildcard $(SRC_DIR)/*.c)
 OBJ := $(SRC:$(SRC_DIR)/%.c=$(BLD_DIR)/%.o)
-EXE := math_interpreter
+EXE := adventure_game
 
 # Final build step
-$(BLD_DIR)/$(EXE): $(OBJ)
-	$(CC) $(OBJ) -o $@
+$(EXE): $(OBJ)
+	$(CC) $(OBJ) -o $@ $(LDFLAGS)
 
 # Dependency files
 $(BLD_DIR)/%.d: $(SRC_DIR)/%.c
